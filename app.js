@@ -27,7 +27,7 @@ function addDriver(){showModal(t('addDriver'),`<form id="driverForm"><div class=
 <div class="field"><label>${t('type')} *</label><select name="type"><option value="Motard">${t('moto')}</option><option value="Chauffeur">${t('chauffeur')}</option></select></div>
 <div class="field"><label>${t('status')}</label><select name="status"><option value="Actif">${t('active')}</option><option value="Suspendu">${t('suspended')}</option></select></div>
 <div class="field"><label>${t('phone')}</label><input name="phone" type="tel"></div><div class="field"><label>${t('address')}</label><input name="address"></div>
-<div class="field"><label>${t('plate')} *</label><input name="plate" required></div><div class="field"><label>${t('brand')}</label><input name="brand"></div>
+<div class="field"><label>${t('plate')} (facultatif)</label><input name="plate"></div><div class="field"><label>${t('brand')}</label><input name="brand"></div>
 <div class="field"><label>${t('model')}</label><input name="model"></div><div class="field"><label>${t('start')}</label><input name="start" type="date" value="${today()}"></div>
 </div><div class="rowbtn"><button class="primary">${t('save')}</button><button type="button" class="secondary" onclick="closeModal()">${t('cancel')}</button></div></form>`);
 $('#driverForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let d=Object.fromEntries(f);d.id=crypto.randomUUID();db.drivers.push(d);if(d.plate&&!db.vehicles.some(v=>v.plate===d.plate))db.vehicles.push({id:crypto.randomUUID(),plate:d.plate,brand:d.brand,model:d.model,driverId:d.id});closeModal();save();alert(t('driverAdded'))}}
