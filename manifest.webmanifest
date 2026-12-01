@@ -1,0 +1,17 @@
+{
+  "name": "Gestion des Versements Véhicule",
+  "short_name": "Versements Véhicule",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102a43",
+  "description": "Gestion des versements journaliers des motards et chauffeurs.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

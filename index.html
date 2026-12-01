@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="Gestion des versements journaliers des motards, chauffeurs et véhicules.">
+<title>Gestion des Versements Véhicule</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--teal:#087e8b;--bg:#f3f6fa;--card:#fff;--text:#172b4d;--muted:#62748a;--line:#e2e8f0;--green:#16834a;--red:#c0392b;--amber:#a86600;--shadow:0 8px 24px rgba(16,42,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #102a4333}
+.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto}.logo{width:42px;height:42px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:22px}.brand{flex:1}.brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.2px}.brand small{opacity:.82}.lang{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:9px;padding:7px}
+main{max-width:1100px;margin:auto;padding:16px 14px 100px}.welcome{margin:4px 0 16px}.welcome h2{font-size:22px;margin:0 0 4px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block}.stat strong{display:block;font-size:22px;margin-top:5px}.stat .ico{font-size:20px}.panel{margin-top:14px}.panel h3{margin:0 0 12px;font-size:17px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 10px;text-align:left;color:var(--text);font-weight:650;min-height:62px}.action span{display:block;font-size:20px;margin-bottom:4px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:6}.nav button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px 7px;display:grid;gap:2px;justify-items:center}.nav button b{font-size:19px}.nav button.active{color:var(--blue);font-weight:800}
+button,.btn{cursor:pointer}button.primary,.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:700}button.secondary{background:#eaf2f9;color:var(--blue);border:1px solid #d4e4f2;border-radius:10px;padding:10px 12px;font-weight:700}button.danger{background:#fff0ef;color:var(--red);border:1px solid #f4cfcb;border-radius:10px;padding:9px 11px;font-weight:700}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.toolbar input{flex:1;min-width:150px}.field{margin:10px 0}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}.field input,.field select,.field textarea,input.search{width:100%;border:1px solid #ccd6e0;border-radius:9px;padding:11px;background:white;color:var(--text);font:inherit}.field textarea{min-height:75px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}.list{display:grid;gap:9px}.item{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item strong{display:block}.item small{color:var(--muted)}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#edf2f7;color:#40556b;white-space:nowrap}.tag.ok{background:#e6f6ed;color:var(--green)}.tag.warn{background:#fff3dc;color:var(--amber)}.tag.bad{background:#ffebe9;color:var(--red)}.empty{padding:24px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ccd6e0;border-radius:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);background:#f8fafc}.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #f1dfb5;padding:11px;border-radius:10px;color:#76500b;font-size:13px;margin:12px 0}.success{background:#eaf7ef;border:1px solid #ccebd7;color:#17633a;padding:11px;border-radius:10px}.modal{position:fixed;inset:0;background:#0b1f33a8;z-index:10;display:grid;place-items:end center;padding:12px}.sheet{background:#fff;border-radius:18px 18px 12px 12px;width:min(100%,650px);max-height:90vh;overflow:auto;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheethead h3{margin:0}.x{border:0;background:#edf2f7;border-radius:50%;width:34px;height:34px;font-size:19px}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.small{font-size:12px}.foot{color:var(--muted);font-size:12px;text-align:center;margin:22px 0}.receipt{padding:18px;border:1px dashed #9aa9b8;border-radius:10px;background:#fff}.receipt h2{text-align:center}.receipt .center{text-align:center}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.nav{left:50%;transform:translateX(-50%);width:min(100%,1100px);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}.modal{place-items:center}.sheet{border-radius:18px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media print{header,.nav,.toolbar,.rowbtn,.x{display:none!important}body{background:white}main{padding:0}.panel,.stat{box-shadow:none;break-inside:avoid}.modal{position:static;background:white;padding:0}.sheet{max-height:none;overflow:visible;box-shadow:none}.receipt{border:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">🚘</div><div class="brand"><h1 id="appTitle">GESTION DES VERSEMENTS VÉHICULE</h1><small id="tagline">Motards • Chauffeurs • Parc automobile</small></div><select class="lang" id="language" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option><option value="sw">SW</option></select></div></header>
+<main id="app"></main>
+<nav class="nav" id="nav">
+<button data-page="home" class="active"><b>⌂</b><span data-i="home">Accueil</span></button>
+<button data-page="drivers"><b>♙</b><span data-i="drivers">Conducteurs</span></button>
+<button data-page="payments"><b>▣</b><span data-i="payments">Versements</span></button>
+<button data-page="finance"><b>◉</b><span data-i="finance">Comptabilité</span></button>
+<button data-page="more"><b>☰</b><span data-i="more">Menu</span></button>
+</nav>
+<div id="modalRoot"></div>
+<script src="app.js"></script>
+</body></html>
